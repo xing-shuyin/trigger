@@ -7,12 +7,10 @@ var caster: Node
 var hit_callback: Callable
 var _consumed: bool = false
 
-func setup(dmg: float, owner: Node, facing_right: bool, on_hit: Callable = Callable()) -> void:
+func setup(dmg: float, owner: Node, on_hit: Callable = Callable()) -> void:
 	damage = dmg
 	caster = owner
 	hit_callback = on_hit
-	position.x = absf(position.x) * (1 if facing_right else -1)
-	scale.x = 1 if facing_right else -1
 
 func _on_body_entered(body: Node) -> void:
 	if _consumed or body == caster:
@@ -24,4 +22,4 @@ func _on_body_entered(body: Node) -> void:
 			hit_callback.call()
 
 func _on_timer_timeout() -> void:
-	queue_free()
+	get_parent().queue_free()

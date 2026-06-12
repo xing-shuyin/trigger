@@ -208,6 +208,11 @@ func get_max_life() -> float:
 		return stats_component.final_life
 	return 100.0
 
+func get_attack_speed_multiplier() -> float:
+	if modifier_component:
+		return modifier_component.calculate_stat(1.0, "attack_speed")
+	return 1.0
+
 func get_current_energy_shield() -> float:
 	if stats_component:
 		return stats_component.current_energy_shield

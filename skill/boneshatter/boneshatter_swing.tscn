@@ -3,30 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://da2anxqq28f32" path="res://asset/weapon_icons_32_32.png" id="1"]
 [ext_resource type="Script" uid="uid://pqys7ugsp5od" path="res://skill/boneshatter/boneshatter_swing.gd" id="2"]
 
-[sub_resource type="Animation" id="Animation_1yqrv"]
-length = 0.001
-
-[sub_resource type="Animation" id="Animation_rfn3p"]
-resource_name = "attack"
-loop_mode = 2
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(-0.2617994, -0.25, 0, 0.25, 0, 0.2617994, -0.12777779, -0.087266475, 0, 0, -0.2617994, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0.03333336, 0.5, 0.9666667)
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_uoavs"]
-_data = {
-&"RESET": SubResource("Animation_1yqrv"),
-&"attack": SubResource("Animation_rfn3p")
-}
-
 [sub_resource type="AtlasTexture" id="1"]
 atlas = ExtResource("1")
 region = Rect2(352, 160, 32, 32)
@@ -37,12 +13,9 @@ size = Vector2(12.440563, 17.219776)
 [node name="BoneshatterSwing" type="Node2D" unique_id=1582722712]
 
 [node name="Timer" type="Timer" parent="." unique_id=320320447]
-wait_time = 0.15
+wait_time = 0.35
 one_shot = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1993059413]
-libraries/ = SubResource("AnimationLibrary_uoavs")
-autoplay = &"attack"
+autostart = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=644683085]
 script = ExtResource("2")
@@ -56,4 +29,5 @@ position = Vector2(15.043737, -13.965357)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("2")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="Area2D" method="_on_timer_timeout"]

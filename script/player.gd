@@ -3,6 +3,8 @@
 extends Character
 class_name User
 
+const BoneshatterRef = preload("res://skill/boneshatter/boneshatter.gd")
+
 # ============ 经验等级 ============
 var experience_component: ExperienceComponent
 
@@ -135,7 +137,7 @@ func finish_skill() -> void:
 
 func _init_skills() -> void:
 	# 七伤破 (slot 1)
-	var bs = boneshatter.new()
+	var bs = BoneshatterRef.new()
 	bs.skill_name = "七伤破"
 	bs.icon = load("res://asset/BoneshatterIcon.webp")
 	bs.cast_time = 0.3

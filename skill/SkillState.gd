@@ -7,7 +7,8 @@ var _previous_name: String = ""
 
 func enter(_previous: StateBase) -> void:
 	var cast_time = player._pending_cast_time
-	_timer = maxf(cast_time, 0.05)
+	var speed = player.get_attack_speed_multiplier()
+	_timer = maxf(cast_time / maxf(speed, 0.1), 0.05)
 	_previous_name = _previous.name if _previous and _previous.name in ["idle", "move"] else "idle"
 	player.velocity = Vector2.ZERO
 	player._pending_skill.call()
