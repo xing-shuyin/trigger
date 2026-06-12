@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqdpddlo1cjfb"]
+
+[ext_resource type="Script" uid="uid://bd4sy5fsx63ia" path="res://global/mini_hp_bar/mini_hp_bar.gd" id="1_kblb8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kblb8"]
+bg_color = Color(0.083911665, 0.083911665, 0.083911635, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8piq4"]
+bg_color = Color(0.58928955, 0.76096606, 0.3694932, 1)
+
+[node name="mini_hp_bar" type="ProgressBar" unique_id=557342547]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -300.0135
+offset_bottom = -178.88449
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_kblb8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8piq4")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_kblb8")

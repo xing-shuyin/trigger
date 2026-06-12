@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cl1xv76hodunb"]
+
+[ext_resource type="Script" uid="uid://b45dbhlh4qgq5" path="res://player/life/life.gd" id="1_8uuiu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_krwjq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.3372549, 0.3372549, 0.3372549, 0.827451)
+border_blend = true
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dnlo"]
+bg_color = Color(0.46609312, 0.38216785, 0.21520728, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1148n"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m68vq"]
+bg_color = Color(0.7345764, 0.5778073, 0.081321694, 1)
+
+[node name="life" type="Control" unique_id=1915024193]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_8uuiu")
+
+[node name="bottom" type="ProgressBar" parent="." unique_id=958304091]
+layout_mode = 0
+offset_left = 83.42331
+offset_top = 64.23595
+offset_right = 295.74988
+offset_bottom = 91.23595
+theme_override_styles/background = SubResource("StyleBoxFlat_krwjq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2dnlo")
+value = 20.0
+show_percentage = false
+
+[node name="top" type="ProgressBar" parent="." unique_id=513597428]
+layout_mode = 0
+offset_left = 83.42331
+offset_top = 64.23595
+offset_right = 295.74988
+offset_bottom = 91.23595
+theme_override_styles/background = SubResource("StyleBoxFlat_1148n")
+theme_override_styles/fill = SubResource("StyleBoxFlat_m68vq")
+value = 20.0
+show_percentage = false
+
+[node name="Button" type="Button" parent="." unique_id=1723425718]
+layout_mode = 0
+offset_right = 33.069122
+offset_bottom = 15.162605
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
