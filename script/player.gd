@@ -153,10 +153,9 @@ func get_skill_icon(slot: int) -> Texture2D:
 	return s.icon if s else null
 
 func _init_hud() -> void:
-	var hud_scene = load("res://script/ui/HUD.gd")
-	var hud = hud_scene.new()
+	var hud = load("res://ui/HUD.gd").new()
 	hud.name = "HUD"
-	get_tree().current_scene.add_child(hud)
+	add_child(hud)
 	hud.init(self)
 
 	# 同步技能图标到 HUD

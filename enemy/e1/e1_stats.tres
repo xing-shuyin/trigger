@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StatsResource" format=3]
+
+[ext_resource type="Script" path="res://script/StatsResource.gd" id="1_ld0qx"]
+
+[resource]
+script = ExtResource("1_ld0qx")
+base_life = 40.0
+base_armour = 5.0

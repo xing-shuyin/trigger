@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://4fn8kgjc8mql" path="res://asset/spritesheet.png" id="1_8ply4"]
 [ext_resource type="PackedScene" uid="uid://b1nfspivacqty" path="res://player/warrior/warrior.tscn" id="2_8s0sm"]
+[ext_resource type="PackedScene" uid="uid://bkbb4rb00de" path="res://enemy/e1/e1.tscn" id="3_e1"]
+[ext_resource type="PackedScene" uid="uid://dsah3s2ly2it" path="res://enemy/e2/e2.tscn" id="4_e2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8s0sm"]
 texture = ExtResource("1_8ply4")
@@ -444,3 +446,21 @@ tile_set = SubResource("TileSet_drtpy")
 
 [node name="Warrior" parent="." unique_id=1867910340 instance=ExtResource("2_8s0sm")]
 position = Vector2(19.116203, -0.59152985)
+
+[node name="E1_1" parent="." unique_id=993246348 instance=ExtResource("3_e1")]
+position = Vector2(123.31028, -23.759048)
+
+[node name="E1_2" parent="." unique_id=1223881047 instance=ExtResource("3_e1")]
+position = Vector2(144.49733, 19.496544)
+
+[node name="E1_3" parent="." unique_id=618185866 instance=ExtResource("3_e1")]
+position = Vector2(136.746, 60.46807)
+
+[node name="E2_1" parent="." instance=ExtResource("4_e2")]
+position = Vector2(200, -30)
+
+[node name="E2_2" parent="." instance=ExtResource("4_e2")]
+position = Vector2(-50, 80)
+
+[node name="E2_3" parent="." instance=ExtResource("4_e2")]
+position = Vector2(220, 50)
